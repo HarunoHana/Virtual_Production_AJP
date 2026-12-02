@@ -1198,6 +1198,174 @@
      "numinlets": 1,
      "numoutlets": 0
     }
+   },
+   {
+    "box": {
+     "id": "mm-c",
+     "maxclass": "comment",
+     "patching_rect": [
+      20,
+      335,
+      760,
+      20
+     ],
+     "text": "2b) MUSIC / AMBIENCE BEDS  (ajp.music~ <name> <file.wav> <fromScene> <toScene> [azimuth]; fades on /scene)",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "fontface": 1
+    }
+   },
+   {
+    "box": {
+     "id": "mm-1",
+     "maxclass": "newobj",
+     "patching_rect": [
+      20,
+      360,
+      300,
+      22
+     ],
+     "text": "ajp.music~ testbeat moogfest-beat-soft-2.wav 1 1",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "outlettype": []
+    }
+   },
+   {
+    "box": {
+     "id": "mm-2",
+     "maxclass": "newobj",
+     "patching_rect": [
+      330,
+      360,
+      260,
+      22
+     ],
+     "text": "ajp.music~ testamb amb-moons-001.wav 2 3",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "outlettype": []
+    }
+   },
+   {
+    "box": {
+     "id": "mm-cc",
+     "maxclass": "comment",
+     "patching_rect": [
+      20,
+      385,
+      700,
+      20
+     ],
+     "text": "test beds from the D4 demo files: beat plays in scene 1, ambience in scenes 2-3. Swap for your cues.",
+     "numinlets": 1,
+     "numoutlets": 0
+    }
+   },
+   {
+    "box": {
+     "id": "mm-sc",
+     "maxclass": "comment",
+     "patching_rect": [
+      760,
+      311,
+      300,
+      20
+     ],
+     "text": "scene test (same as Unreal sending /scene):",
+     "numinlets": 1,
+     "numoutlets": 0
+    }
+   },
+   {
+    "box": {
+     "id": "mm-s0",
+     "maxclass": "message",
+     "patching_rect": [
+      760,
+      333,
+      58,
+      22
+     ],
+     "text": "/scene 0",
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "mm-s1",
+     "maxclass": "message",
+     "patching_rect": [
+      822,
+      333,
+      58,
+      22
+     ],
+     "text": "/scene 1",
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "mm-s2",
+     "maxclass": "message",
+     "patching_rect": [
+      884,
+      333,
+      58,
+      22
+     ],
+     "text": "/scene 2",
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "mm-s3",
+     "maxclass": "message",
+     "patching_rect": [
+      946,
+      333,
+      58,
+      22
+     ],
+     "text": "/scene 3",
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "mm-s4",
+     "maxclass": "message",
+     "patching_rect": [
+      1008,
+      333,
+      58,
+      22
+     ],
+     "text": "/scene 4",
+     "numinlets": 2,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ]
+    }
    }
   ],
   "lines": [
@@ -1708,6 +1876,66 @@
      ],
      "destination": [
       "m-dsp",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "mm-s0",
+      0
+     ],
+     "destination": [
+      "m-fsend",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "mm-s1",
+      0
+     ],
+     "destination": [
+      "m-fsend",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "mm-s2",
+      0
+     ],
+     "destination": [
+      "m-fsend",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "mm-s3",
+      0
+     ],
+     "destination": [
+      "m-fsend",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "mm-s4",
+      0
+     ],
+     "destination": [
+      "m-fsend",
       0
      ]
     }
