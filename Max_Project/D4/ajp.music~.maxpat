@@ -537,7 +537,7 @@
 						1000,
 						20
 					],
-					"text": "ajp.music~ <name> <file> <fromScene> <toScene> <az> <once 0/1> <fadeIn ms> <fadeOut ms> <delay ms>  |  music / ambience bed, on while /scene is in range",
+					"text": "ajp.music~ <name> <file> <fromScene> <toScene> <az> <once 0/1> <fadeIn ms> <fadeOut ms> <delay ms> <radius deg>  |  music / ambience bed, on while /scene is in range | last arg = starting fader level (dB)",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"fontface": 1
@@ -820,24 +820,6 @@
 			},
 			{
 				"box": {
-					"id": "lm-rad",
-					"maxclass": "newobj",
-					"patching_rect": [
-						935,
-						60,
-						70,
-						22
-					],
-					"text": "loadmess 90.",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					]
-				}
-			},
-			{
-				"box": {
 					"id": "lb",
 					"maxclass": "newobj",
 					"patching_rect": [
@@ -977,9 +959,9 @@
 				"box": {
 					"id": "pa-un",
 					"maxclass": "newobj",
-					"text": "unpack 0 0 0. 0 0 0 0",
+					"text": "unpack 0 0 0. 0 0 0 0 0. 0.",
 					"numinlets": 1,
-					"numoutlets": 7,
+					"numoutlets": 9,
 					"outlettype": [
 						"int",
 						"int",
@@ -987,12 +969,14 @@
 						"int",
 						"int",
 						"int",
-						"int"
+						"int",
+						"float",
+						"float"
 					],
 					"patching_rect": [
 						300,
 						128,
-						170,
+						190,
 						22
 					]
 				}
@@ -1001,7 +985,7 @@
 				"box": {
 					"id": "pa-c",
 					"maxclass": "comment",
-					"text": "args: name file | from to az once fadeIn fadeOut delay",
+					"text": "args: name file | from to az once fadeIn fadeOut delay radius | last arg = starting fader level (dB)",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
@@ -1473,6 +1457,24 @@
 						""
 					]
 				}
+			},
+			{
+				"box": {
+					"id": "lv-p",
+					"maxclass": "newobj",
+					"text": "pipe 0. 300",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						"float"
+					],
+					"patching_rect": [
+						510,
+						158,
+						80.0,
+						22.0
+					]
+				}
 			}
 		],
 		"lines": [
@@ -1856,18 +1858,6 @@
 					],
 					"destination": [
 						"mus-v2-376",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"lm-rad",
-						0
-					],
-					"destination": [
-						"mus-v2-379",
 						0
 					]
 				}
@@ -2433,6 +2423,42 @@
 					"destination": [
 						"din",
 						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"pa-un",
+						7
+					],
+					"destination": [
+						"mus-v2-379",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"pa-un",
+						8
+					],
+					"destination": [
+						"lv-p",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"lv-p",
+						0
+					],
+					"destination": [
+						"mus-v2-354",
+						0
 					]
 				}
 			}

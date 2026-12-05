@@ -537,7 +537,7 @@
 						900,
 						20
 					],
-					"text": "ajp.sfx~ <name> <file.wav>  |  one spatialized sound. Unreal sends \"/src <name> x y z\"; this works out direction + distance and drives D4.",
+					"text": "ajp.sfx~ <name> <file.wav>  |  one spatialized sound. Unreal sends \"/src <name> x y z\"; this works out direction + distance and drives D4. | last arg = starting fader level (dB)",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"fontface": 1
@@ -823,7 +823,7 @@
 						120,
 						22
 					],
-					"text": "expr fmod($f1+360.\\, 360.)",
+					"text": "expr max(-90.\\, min(90.\\, $f1))",
 					"numinlets": 1,
 					"numoutlets": 1,
 					"outlettype": [
@@ -1007,24 +1007,6 @@
 			},
 			{
 				"box": {
-					"id": "lm-rad",
-					"maxclass": "newobj",
-					"patching_rect": [
-						1335,
-						60,
-						70,
-						22
-					],
-					"text": "loadmess 90.",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					]
-				}
-			},
-			{
-				"box": {
 					"id": "lb",
 					"maxclass": "newobj",
 					"patching_rect": [
@@ -1161,11 +1143,13 @@
 				"box": {
 					"id": "rg-un",
 					"maxclass": "newobj",
-					"text": "unpack 0.",
+					"text": "unpack 0. 0. 0.",
 					"numinlets": 1,
-					"numoutlets": 1,
+					"numoutlets": 3,
 					"outlettype": [
-						""
+						"float",
+						"float",
+						"float"
 					],
 					"patching_rect": [
 						1490,
@@ -1197,7 +1181,7 @@
 				"box": {
 					"id": "rg-c",
 					"maxclass": "comment",
-					"text": "3rd arg = audible range in meters (fades to silence there). 0 or none = no limit. ; <name>-range 30",
+					"text": "args: name file range(m) radius(deg). range = fades to silence there (0 = no limit). radius = how wide the source sounds (1-360). | last arg = starting fader level (dB)",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
@@ -1205,6 +1189,24 @@
 						268,
 						330,
 						34
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "lv-p",
+					"maxclass": "newobj",
+					"text": "pipe 0. 300",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						"float"
+					],
+					"patching_rect": [
+						1570,
+						326,
+						80.0,
+						22.0
 					]
 				}
 			}
@@ -1861,18 +1863,6 @@
 			{
 				"patchline": {
 					"source": [
-						"lm-rad",
-						0
-					],
-					"destination": [
-						"src-v2-379",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
 						"lb",
 						0
 					],
@@ -1963,6 +1953,42 @@
 					"destination": [
 						"egn",
 						2
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"rg-un",
+						1
+					],
+					"destination": [
+						"src-v2-379",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"rg-un",
+						2
+					],
+					"destination": [
+						"lv-p",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"lv-p",
+						0
+					],
+					"destination": [
+						"src-v2-354",
+						0
 					]
 				}
 			}

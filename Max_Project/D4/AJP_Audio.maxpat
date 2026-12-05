@@ -779,7 +779,9 @@
 					"args": [
 						"fountain",
 						"sfx_fountain.wav",
-						50
+						50,
+						40,
+						-10.9
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -1162,7 +1164,14 @@
 					"outlettype": [
 						"bang"
 					],
-					"parameter_enable": 0
+					"parameter_enable": 0,
+					"presentation": 1,
+					"presentation_rect": [
+						440.0,
+						205.0,
+						30.0,
+						30.0
+					]
 				}
 			},
 			{
@@ -1224,7 +1233,7 @@
 						1100,
 						20
 					],
-					"text": "music: ajp.music~ <name> <file> <from> <to> <az> <once> <fadeIn> <fadeOut> <delay>.  Change a strip: select it > Inspector > Patcher Arguments (or ask Claude).",
+					"text": "music: ajp.music~ <name> <file> <from> <to> <az> <once> <fadeIn> <fadeOut> <delay> <radius> <level dB>.  MIX: music hero (about -6), spot sounds second (about -16), ambience lowest (-20). Music L 315 / R 45, 90 deg wide = front half.",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"fontface": 1
@@ -1493,11 +1502,13 @@
 						"mus_village_L.wav",
 						1,
 						1,
-						330,
+						315,
 						0,
 						3000,
 						5000,
-						0
+						0,
+						90,
+						-4.3
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -1531,11 +1542,13 @@
 						"mus_village_R.wav",
 						1,
 						1,
-						30,
+						45,
 						0,
 						3000,
 						5000,
-						0
+						0,
+						90,
+						-4.3
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -1569,11 +1582,13 @@
 						"mus_forestbed_L.wav",
 						2,
 						2,
-						330,
+						315,
 						0,
 						6000,
 						4000,
-						6000
+						6000,
+						90,
+						-5.9
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -1607,11 +1622,13 @@
 						"mus_forestbed_R.wav",
 						2,
 						2,
-						30,
+						45,
 						0,
 						6000,
 						4000,
-						6000
+						6000,
+						90,
+						-5.9
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -1645,11 +1662,13 @@
 						"mus_monster_L.wav",
 						3,
 						3,
-						330,
+						315,
 						1,
 						500,
 						3000,
-						0
+						0,
+						90,
+						-6.8
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -1683,11 +1702,13 @@
 						"mus_monster_R.wav",
 						3,
 						3,
-						30,
+						45,
 						1,
 						500,
 						3000,
-						0
+						0,
+						90,
+						-6.8
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -1721,11 +1742,13 @@
 						"mus_creature_L.wav",
 						4,
 						6,
-						330,
+						315,
 						1,
 						2000,
 						4000,
-						0
+						0,
+						90,
+						-5.6
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -1759,11 +1782,13 @@
 						"mus_creature_R.wav",
 						4,
 						6,
-						30,
+						45,
 						1,
 						2000,
 						4000,
-						0
+						0,
+						90,
+						-5.6
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -1797,11 +1822,13 @@
 						"mus_worldtree_L.wav",
 						99,
 						99,
-						330,
+						315,
 						1,
 						1000,
 						4000,
-						0
+						0,
+						90,
+						-6.1
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -1835,11 +1862,13 @@
 						"mus_worldtree_R.wav",
 						99,
 						99,
-						30,
+						45,
 						1,
 						1000,
 						4000,
-						0
+						0,
+						90,
+						-6.1
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -1867,7 +1896,7 @@
 				"box": {
 					"id": "amb-c",
 					"maxclass": "comment",
-					"text": "2c) AMBIENCE BEDS  (village crowd: scene 1 | forest wind + birds: scenes 2-6)",
+					"text": "2c) AMBIENCE BEDS, surround via D4 radius: L at 270 + R at 90, each 180 deg wide = full circle. Village: scene 1 | forest: scenes 2-6",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
@@ -1886,7 +1915,7 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						300,
+						570,
 						580,
 						450,
 						34
@@ -1901,7 +1930,7 @@
 					"numinlets": 1,
 					"numoutlets": 1,
 					"patching_rect": [
-						300,
+						570,
 						620,
 						75,
 						22
@@ -1919,7 +1948,7 @@
 					"numinlets": 1,
 					"numoutlets": 4,
 					"patching_rect": [
-						300,
+						570,
 						650,
 						70,
 						22
@@ -1940,7 +1969,7 @@
 					"numinlets": 2,
 					"numoutlets": 1,
 					"patching_rect": [
-						300,
+						570,
 						680,
 						80,
 						22
@@ -1958,7 +1987,7 @@
 					"numinlets": 2,
 					"numoutlets": 1,
 					"patching_rect": [
-						300,
+						570,
 						710,
 						290,
 						22
@@ -1976,7 +2005,7 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						470,
+						740,
 						680,
 						40,
 						22
@@ -1995,8 +2024,8 @@
 					"numinlets": 2,
 					"numoutlets": 1,
 					"patching_rect": [
-						520,
-						710,
+						800,
+						680,
 						40,
 						22
 					],
@@ -2013,7 +2042,7 @@
 					"numinlets": 2,
 					"numoutlets": 1,
 					"patching_rect": [
-						300,
+						570,
 						740,
 						290,
 						22
@@ -2031,7 +2060,7 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						300,
+						570,
 						770,
 						450,
 						34
@@ -2048,11 +2077,13 @@
 						"amb_village_L.wav",
 						1,
 						1,
-						300,
+						270,
 						0,
 						3000,
 						6000,
-						0
+						0,
+						180,
+						-22
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2086,11 +2117,13 @@
 						"amb_village_R.wav",
 						1,
 						1,
-						60,
+						90,
 						0,
 						3000,
 						6000,
-						0
+						0,
+						180,
+						-22
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2137,7 +2170,9 @@
 					"args": [
 						"birds",
 						"sfx_birds.wav",
-						60
+						60,
+						30,
+						-8.9
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2169,7 +2204,9 @@
 					"args": [
 						"sizzle",
 						"sfx_sizzle.wav",
-						35
+						35,
+						30,
+						2
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2201,7 +2238,9 @@
 					"args": [
 						"candy",
 						"sfx_candy.wav",
-						35
+						35,
+						30,
+						-6.9
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2233,7 +2272,9 @@
 					"args": [
 						"slicing",
 						"sfx_slicing.wav",
-						30
+						30,
+						30,
+						0.2
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2265,7 +2306,9 @@
 					"args": [
 						"dog",
 						"sfx_dog.wav",
-						45
+						45,
+						30,
+						-6.1
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2297,7 +2340,9 @@
 					"args": [
 						"bikebell",
 						"sfx_bikebell.wav",
-						40
+						40,
+						30,
+						-9.5
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2335,6 +2380,13 @@
 						230,
 						24,
 						24
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						440.0,
+						245.0,
+						30.0,
+						30.0
 					]
 				}
 			},
@@ -2381,11 +2433,13 @@
 						"amb_forest_L.wav",
 						2,
 						6,
-						300,
+						270,
 						0,
 						6000,
 						4000,
-						0
+						0,
+						180,
+						-22
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2419,11 +2473,13 @@
 						"amb_forest_R.wav",
 						2,
 						6,
-						60,
+						90,
 						0,
 						6000,
 						4000,
-						0
+						0,
+						180,
+						-22
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2455,7 +2511,9 @@
 					"args": [
 						"forestbirds",
 						"sfx_forestbirds.wav",
-						60
+						60,
+						30,
+						-8.2
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2487,7 +2545,9 @@
 					"args": [
 						"bee",
 						"sfx_bee.wav",
-						15
+						15,
+						20,
+						-4.5
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2519,7 +2579,9 @@
 					"args": [
 						"fountain2",
 						"sfx_fountain2.wav",
-						40
+						40,
+						40,
+						-4.7
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2688,7 +2750,9 @@
 					"args": [
 						"door",
 						"sfx_door.wav",
-						25
+						25,
+						40,
+						-9.3
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2710,6 +2774,75 @@
 					"enablevscroll": 0,
 					"lockeddragscroll": 0,
 					"lockedsize": 0
+				}
+			},
+			{
+				"box": {
+					"id": "pr-start",
+					"maxclass": "comment",
+					"text": "START  (audio on + send speaker map)",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						1500.0,
+						170.0,
+						300.0,
+						20.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						478.0,
+						210.0,
+						260.0,
+						20.0
+					],
+					"linecount": 1
+				}
+			},
+			{
+				"box": {
+					"id": "pr-reset",
+					"maxclass": "comment",
+					"text": "RESET  (fade out all music)",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						1500.0,
+						240.0,
+						300.0,
+						20.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						478.0,
+						250.0,
+						260.0,
+						20.0
+					],
+					"linecount": 1
+				}
+			},
+			{
+				"box": {
+					"id": "pr-howto",
+					"maxclass": "comment",
+					"text": "HEADPHONES: just press START.\nRTV100: in edit view rename xD4.dac~ 36 to D4.dac~ 36, binaural OFF, map ON, then START. Don't save.",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						1500.0,
+						310.0,
+						300.0,
+						62.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						440.0,
+						290.0,
+						300.0,
+						62.0
+					],
+					"linecount": 3
 				}
 			}
 		],
