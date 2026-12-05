@@ -1475,6 +1475,56 @@
 						22.0
 					]
 				}
+			},
+			{
+				"box": {
+					"id": "gl-m",
+					"maxclass": "newobj",
+					"text": "*~ 0.",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						"signal"
+					],
+					"patching_rect": [
+						380.0,
+						600.0,
+						40.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "gl-s",
+					"maxclass": "newobj",
+					"text": "send~ #1-out",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"outlettype": [],
+					"patching_rect": [
+						380.0,
+						630.0,
+						90.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "gl-c",
+					"maxclass": "comment",
+					"text": "tap for Max->Unreal visuals: player x fade, before fader",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"outlettype": [],
+					"patching_rect": [
+						430.0,
+						600.0,
+						330.0,
+						20.0
+					]
+				}
 			}
 		],
 		"lines": [
@@ -2458,6 +2508,42 @@
 					],
 					"destination": [
 						"mus-v2-354",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"mus-v2-353",
+						0
+					],
+					"destination": [
+						"gl-m",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"mus-v2-370",
+						0
+					],
+					"destination": [
+						"gl-m",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"gl-m",
+						0
+					],
+					"destination": [
+						"gl-s",
 						0
 					]
 				}
