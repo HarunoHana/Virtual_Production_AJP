@@ -74,3 +74,6 @@ Plugins/**/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
+
+# Max/D4: upload everything in Max_Project, incl. Windows plugins (RTV100 runs Windows)
+!Max_Project/**/*.dll
