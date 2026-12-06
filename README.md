@@ -72,6 +72,51 @@ If something breaks on the main branch, it can be difficult to identify and fix 
 
 In Max, use `[udpreceive 7400]` and route `/scene` to switch the music.
 
+## Audio, Max and D4 (Alex)
+
+All sound is spatialized live in Max 9 with the D4 library. Unreal sends the player's position and the story beats to Max; Max sends the music's accents and intensity back to Unreal.
+
+### Run it
+
+1. Open `Max_Project/D4/AJP_Audio.maxpat` (the D4 library is included in that folder).
+2. Pick the output:
+   - **Headphones (binaural):** nothing to change; binaural turns on when the patch opens.
+   - **RTV100 (36 speakers):** in the patching view, rename `xD4.dac~ 36` to `D4.dac~ 36`, then turn **binaural** off and the **RTV100 36-speaker map** on. Don't save these changes.
+3. Press **START** in Max (audio on + re-sends the speaker map).
+4. Open `Story_Map` in Unreal and press **Play**.
+5. Between runs: Stop in Unreal, press **RESET** in Max, Play again.
+
+### OSC map (all 127.0.0.1)
+
+| Port | Direction | Messages |
+|---|---|---|
+| 8888 | Unreal → Max (`OSCServer_Blueprint`) | `/listener x y z yaw`, `/src <name> x y z` |
+| 7400 | Unreal → Max (`BP_StoryManager`) | `/scene 1-6` |
+| 9999 | Max → Unreal (`OSCServer_Blueprint`) | `/glow 0-1`, `/tension 0-1`, `/poem 1`, `/end 1` |
+
+### Where things are
+
+| Path | What |
+|---|---|
+| `Max_Project/D4/AJP_Audio.maxpat` | Main patch: OSC in/out, mixer, scene logic, Max → Unreal effects |
+| `Max_Project/D4/ajp.music~.maxpat` | One music or ambience player (scene range, fades, loop/once, width, level) |
+| `Max_Project/D4/ajp.sfx~.maxpat` | One positioned spot sound (distance fade, range, width, level) |
+| `Max_Project/D4/*.wav` | All sounds and music (48 kHz / 16-bit mono, L/R pairs for stereo) |
+| `Content/Audio_OSC/Audio_Sublevel` | Always-loaded sublevel of `Story_Map`: sound markers, tree lights, vignette volume, OSC actor |
+| `Content/Audio_OSC/OSCServer_Blueprint` | Sends listener and marker positions, receives Max's messages |
+| `Content/Audio_OSC/BP_SoundMarker` | Place one in `Audio_Sublevel` and set its Sound Name to match an `ajp.sfx~` strip |
+| `Content/Audio_OSC/WBP_Poem` | The closing poem with fade-in / fade-out |
+
+### Max → Unreal effects
+
+- `/glow`: Max detects accents in the music and pulses the six `TreeGlowLight`s in the World Tree.
+- `/tension`: follows the monster cue and sets the blend weight of `TensionPP` (a subtle vignette).
+- `/poem` and `/end`: the poem fades in once the player is through the door and the World Tree cue has started, and fades out with its last chord.
+
+### Test without walking
+
+The Max patch has test buttons: `/scene 0-6` (story beats), `/src fountain …` (directions), and `/poem 1` / `/end 1` (the ending).
+
 ## Team Members
 
 - JT

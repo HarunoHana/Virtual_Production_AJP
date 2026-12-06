@@ -2083,7 +2083,7 @@
 						6000,
 						0,
 						180,
-						-22
+						-26
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2123,7 +2123,7 @@
 						6000,
 						0,
 						180,
-						-22
+						-26
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2439,7 +2439,7 @@
 						4000,
 						0,
 						180,
-						-22
+						-26
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -2479,7 +2479,7 @@
 						4000,
 						0,
 						180,
-						-22
+						-26
 					],
 					"numinlets": 0,
 					"numoutlets": 0,
@@ -3805,6 +3805,39 @@
 						1512.0,
 						50.0,
 						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "e3-ao",
+					"maxclass": "message",
+					"text": "; amb_forest_L-off bang; amb_forest_R-off bang",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						1570.0,
+						1612.0,
+						300.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "e3-aoc",
+					"maxclass": "comment",
+					"text": "poem on screen = ambience fades out (4 s), only the World Tree music remains",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						1570.0,
+						1637.0,
+						420.0,
+						20.0
 					]
 				}
 			}
@@ -5253,6 +5286,18 @@
 					],
 					"destination": [
 						"m-send",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"e3-s1",
+						0
+					],
+					"destination": [
+						"e3-ao",
 						0
 					]
 				}
