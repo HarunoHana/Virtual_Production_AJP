@@ -3242,6 +3242,205 @@
 						22.0
 					]
 				}
+			},
+			{
+				"box": {
+					"id": "t3-c",
+					"maxclass": "comment",
+					"text": "3b) MAX -> UNREAL  /tension 0-1: monster music level (-24 dB = 0, -8 dB = 1), slow: builds ~1 s, calms ~2 s, 10 updates/s. Unreal: Post Process Volume Blend Weight (subtle vignette).",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"outlettype": [],
+					"patching_rect": [
+						1500.0,
+						1022.0,
+						640.0,
+						20.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "t3-rl",
+					"maxclass": "newobj",
+					"text": "receive~ mus_monster_L-out",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						"signal"
+					],
+					"patching_rect": [
+						1500.0,
+						1052.0,
+						160.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "t3-rr",
+					"maxclass": "newobj",
+					"text": "receive~ mus_monster_R-out",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						"signal"
+					],
+					"patching_rect": [
+						1670.0,
+						1052.0,
+						160.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "t3-p",
+					"maxclass": "newobj",
+					"text": "+~",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						"signal"
+					],
+					"patching_rect": [
+						1500.0,
+						1082.0,
+						30.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "t3-pk",
+					"maxclass": "newobj",
+					"text": "peakamp~ 100",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						"float"
+					],
+					"patching_rect": [
+						1500.0,
+						1112.0,
+						85.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "t3-ex",
+					"maxclass": "newobj",
+					"text": "expr max(0.\\, min(1.\\, (20.*log10(max($f1*0.5\\, 0.00001))+24.)/16.))",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						1500.0,
+						1142.0,
+						380.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "t3-sl",
+					"maxclass": "newobj",
+					"text": "slide 10 20",
+					"numinlets": 3,
+					"numoutlets": 1,
+					"outlettype": [
+						"float"
+					],
+					"patching_rect": [
+						1500.0,
+						1172.0,
+						75.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "t3-rd",
+					"maxclass": "newobj",
+					"text": "round 0.01",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						"float"
+					],
+					"patching_rect": [
+						1500.0,
+						1202.0,
+						70.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "t3-ch",
+					"maxclass": "newobj",
+					"text": "change 0.",
+					"numinlets": 1,
+					"numoutlets": 3,
+					"outlettype": [
+						"",
+						"int",
+						"int"
+					],
+					"patching_rect": [
+						1500.0,
+						1232.0,
+						65.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "t3-pp",
+					"maxclass": "newobj",
+					"text": "prepend /tension",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						1500.0,
+						1262.0,
+						100.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "t3-n",
+					"maxclass": "flonum",
+					"text": "",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"float",
+						"bang"
+					],
+					"patching_rect": [
+						1600.0,
+						1202.0,
+						50.0,
+						22.0
+					]
+				}
 			}
 		],
 		"lines": [
@@ -4280,6 +4479,126 @@
 					],
 					"destination": [
 						"g3-sl",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"t3-rl",
+						0
+					],
+					"destination": [
+						"t3-p",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"t3-rr",
+						0
+					],
+					"destination": [
+						"t3-p",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"t3-p",
+						0
+					],
+					"destination": [
+						"t3-pk",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"t3-pk",
+						0
+					],
+					"destination": [
+						"t3-ex",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"t3-ex",
+						0
+					],
+					"destination": [
+						"t3-sl",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"t3-sl",
+						0
+					],
+					"destination": [
+						"t3-rd",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"t3-rd",
+						0
+					],
+					"destination": [
+						"t3-ch",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"t3-rd",
+						0
+					],
+					"destination": [
+						"t3-n",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"t3-ch",
+						0
+					],
+					"destination": [
+						"t3-pp",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"t3-pp",
+						0
+					],
+					"destination": [
+						"m-send",
 						0
 					]
 				}
